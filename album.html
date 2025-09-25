@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories</title>
+    <link rel="stylesheet" href="album.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="gallery-container">
+        <h1>Your Memories</h1>
+        <p class="subtitle">รวมเรื่องราวดีๆ</p>
+
+        <div class="slider-container" id="swipe-slider">
+            <div class="slider-wrapper">
+                <div class="slider" id="image-slider">
+                    <div class="slide active">
+                        <img src="images/photo1.jpg" alt="A lovely moment captured">
+                    </div>
+                    <div class="slide next">
+                        <img src="images/photo2.jpg" alt="A fun day out together">
+                    </div>
+                    <div class="slide">
+                        <img src="images/photo3.jpg" alt="Enjoying a beautiful view">
+                    </div>
+                    <div class="slide">
+                        <img src="images/photo4.jpg" alt="A photo from our trip">
+                    </div>
+                    <div class="slide">
+                        <img src="images/photo5.jpg" alt="Happy times with you">
+                    </div>
+                    <div class="slide prev">
+                        <img src="images/photo6.jpg" alt="Another treasured memory">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-button">กลับไปหน้าแรก</a>
+    </div>
+<audio id="background-music" loop autoplay>
+    <source src="music/memories.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+    <script src="album.js"></script>
+</body>
+</html>

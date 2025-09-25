@@ -1,0 +1,153 @@
+/* --- ✨ FONTS & GLOBAL STYLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Mitr:wght@400;700&family=Great+Vibes&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Mitr', sans-serif;
+    background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ffdde1, #fbd2d9);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.gallery-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4em;
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    margin: 0 0 5px 0;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: #f8f8f8;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* --- 📸 SLIDER STYLES --- */
+.slider-container {
+    position: relative;
+    max-width: 600px; /* ความกว้างของ container หลัก */
+    height: 400px; /* ความสูงของ container หลัก */
+    margin: 0 auto;
+    overflow: hidden; /* ซ่อนส่วนที่เกินขอบ */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+}
+
+.slider-wrapper { /* เพิ่ม div นี้เข้ามาครอบ slider */
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slider { /* ทำให้ slider เป็นคอนเทนเนอร์สำหรับ slides */
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* เพิ่ม transition ให้สวยงาม */
+    z-index: 1; /* กำหนด z-index เริ่มต้น */
+    transform: scale(0.8) translateX(0); /* เริ่มต้นด้วยขนาดเล็กลง */
+    visibility: hidden; /* ซ่อนรูปที่ไม่ active */
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px; /* เพิ่ม border-radius ให้รูปภาพ */
+}
+
+/* --- สถานะของ Slides --- */
+
+/* รูปภาพที่กำลังแสดงอยู่ตรงกลาง */
+.slide.active {
+    opacity: 1;
+    transform: scale(1) translateX(0);
+    z-index: 10; /* ให้รูปที่ active อยู่บนสุด */
+    visibility: visible;
+}
+
+/* รูปภาพถัดไป (อยู่ทางขวา) */
+.slide.next {
+    opacity: 0.6; /* ลดความทึบลง */
+    transform: scale(0.8) translateX(70%); /* ย้ายไปทางขวา 70% ของความกว้าง และลดขนาด */
+    z-index: 5; /* ให้อยู่ข้างใต้รูป active */
+    visibility: visible;
+}
+
+/* รูปภาพก่อนหน้า (อยู่ทางซ้าย) */
+.slide.prev {
+    opacity: 0.6; /* ลดความทึบลง */
+    transform: scale(0.8) translateX(-70%); /* ย้ายไปทางซ้าย 70% ของความกว้าง และลดขนาด */
+    z-index: 5; /* ให้อยู่ข้างใต้รูป active */
+    visibility: visible;
+}
+
+/* รูปภาพที่อยู่ถัดจาก next (เช่น next-next) */
+.slide.next-next {
+    opacity: 0.3; /* ลดความทึบลงอีก */
+    transform: scale(0.7) translateX(120%); /* ย้ายไปทางขวาไกลขึ้น */
+    z-index: 2; /* ให้อยู่ข้างใต้ next อีกที */
+    visibility: visible;
+}
+
+/* รูปภาพที่อยู่ถัดจาก prev (เช่น prev-prev) */
+.slide.prev-prev {
+    opacity: 0.3; /* ลดความทึบลงอีก */
+    transform: scale(0.7) translateX(-120%); /* ย้ายไปทางซ้ายไกลขึ้น */
+    z-index: 2; /* ให้อยู่ข้างใต้ prev อีกที */
+    visibility: visible;
+}
+
+/* --- ◀️ BACK BUTTON --- */
+.back-button {
+    display: inline-block;
+    margin-top: 50px;
+    padding: 12px 30px;
+    background-color: #fff;
+    color: #e04b9b;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-3px);
+    background-color: #e04b9b;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(224, 75, 151, 0.4);
+}
